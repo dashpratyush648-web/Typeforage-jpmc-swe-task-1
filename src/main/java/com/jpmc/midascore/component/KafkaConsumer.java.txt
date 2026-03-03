@@ -1,0 +1,15 @@
+package com.jpmc.midascore.component;
+
+import com.jpmc.midascore.entity.Transaction;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class KafkaConsumer {
+
+    @KafkaListener(topics = "${midascore.topic-name}", groupId = "midascore")
+    public void listen(Transaction transaction) {
+        // Task 1: Successfully receiving and processing the stock feed
+        System.out.println("Processing transaction for: " + transaction.getSymbol());
+    }
+}
